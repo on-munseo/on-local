@@ -6,13 +6,13 @@
 
 **한국어** · [English summary](#english-summary) · [npm](https://www.npmjs.com/package/on-munseo-local)
 
-`npx -y on-munseo-local@0.3.0`
+`npx -y on-munseo-local@0.3.4`
 
 On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](https://github.com/on-munseo/on-munseo.github.io)에 모읍니다
 
 </div>
 
-**0.3.2 는 npm 게시 전 묶음입니다(2026-11-28).** npm 최신은 0.3.1 입니다. 아래 0.3.2 기능·측정값은 이 묶음 기준이며, 엔진은 **On 한글엔진 2.2.4 · 표식 판 wasm 3deec6931051** 입니다(2.2.3 에 쪽 나눔 고침 다섯). [바뀐 점](CHANGELOG.md) · [묶음 재현값·지문](repro/opendataloader-bench#032-npm-게시-전-묶음으로-돌린-값2026-11-28)
+**npm 최신은 0.3.4 입니다(2026-11-28).** 0.3.2·0.3.3·0.3.4 모두 게시되었습니다. 게시된 0.3.3 으로 다시 잰 영어 PDF 200개·개인정보 473줄은 0.3.2 와 같고, 0.3.4 도 0.3.3 과 같습니다(영어 PDF 종합 0.9713). 엔진은 **On 한글엔진 2.2.4 · 표식 판 wasm 3deec6931051** 그대로입니다(2.2.3 에 쪽 나눔 고침 다섯). [바뀐 점](CHANGELOG.md) · [꾸러미 재현값·지문](repro/opendataloader-bench)
 
 하나로 다섯 가지 일을 합니다 — 한글(HWP·HWPX·HML)·PDF·워드·엑셀·파워포인트 문서를 내 컴퓨터 안에서 **읽고**(글·표를 마크다운으로, 두 판의 신구 대비표까지), 공문서 꼴 한글 문서(보고서·계획서·결과보고서·보도자료)·예시 양식 66종·서식을 **만들고 채우고**, 한글 문서의 쪽을 한글과 같은 쪽 나눔으로 **그림(PNG)으로 보여 주고**(만든 문서를 눈으로 확인), 공문서 표기를 **점검**하고, 개인정보를 **찾아 가립니다**(가린 글·가린 한글 파일). 법령 원문은 짝 주소(On 근거)로 붙입니다. AI(언어 모델) 없이 규칙으로 합니다.
 
@@ -34,14 +34,14 @@ On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](
 **① 내 PC 판 — 문서를 이 컴퓨터 밖으로 보내지 않음(먼저).** 글 꺼내기·신구 대비표·개인정보 찾기·가리기·결재 전 점검·공문서 쓰기·서식 채우기·한글 파일 만들기·글 다듬기를 이 컴퓨터 안에서 합니다. 이 프로그램은 인터넷을 쓰지 않습니다(설치 뒤 `on_local_info` 로 확인 — 띄울 때 npx 가 npm 저장소에 새 판을 묻는 것은 npx 의 동작이고, 그것까지 없애려면 `npm install -g on-munseo-local` 뒤 명령을 `on-munseo-local` 로). Node.js 20 이상이 있어야 합니다. 읽는 곳은 기본으로 내 홈 폴더입니다(홈 밖 폴더 — 다른 드라이브·USB 등 — 는 `setup --read <폴더>` 나 [설정](#설정)의 `ONDOC_LOCAL_READ`).
 - **지금 쓰는 AI 도구에만**(그 도구 하나의 설정만 바꿈 — 다른 도구의 설정은 건드리지 않음)
   ```bash
-  claude mcp add -s user on-local -- npx -y on-munseo-local@0.3.0
+  claude mcp add -s user on-local -- npx -y on-munseo-local@0.3.4
   ```
-  Codex 는 `codex mcp add on-local -- npx -y on-munseo-local@0.3.0` · 윈도우 Claude Code 는 `claude mcp add -s user on-local -- cmd /c npx -y on-munseo-local@0.3.0` · Cursor·Claude 데스크톱은 설정 파일의 `"mcpServers"` 에 `"on-local": { "command": "npx", "args": ["-y", "on-munseo-local@0.3.0"] }`(윈도우 `"on-local": { "command": "cmd", "args": ["/c", "npx", "-y", "on-munseo-local@0.3.0"] }`) · VS Code 는 `code --add-mcp '{"name":"on-local","command":"npx","args":["-y","on-munseo-local@0.3.0"]}'`
+  Codex 는 `codex mcp add on-local -- npx -y on-munseo-local@0.3.4` · 윈도우 Claude Code 는 `claude mcp add -s user on-local -- cmd /c npx -y on-munseo-local@0.3.4` · Cursor·Claude 데스크톱은 설정 파일의 `"mcpServers"` 에 `"on-local": { "command": "npx", "args": ["-y", "on-munseo-local@0.3.4"] }`(윈도우 `"on-local": { "command": "cmd", "args": ["/c", "npx", "-y", "on-munseo-local@0.3.4"] }`) · VS Code 는 `code --add-mcp '{"name":"on-local","command":"npx","args":["-y","on-munseo-local@0.3.4"]}'`
 - **사람이 이 PC 의 여러 AI 도구에 한 번에** — Claude Code·Claude 데스크톱·Codex·Cursor·VS Code 를 찾아 모두 등록합니다(바꾸기 전에 백업, 이미 있으면 건너뜀, 미리 보기 `--dry-run`, 되돌리기 `--undo`, ②까지 `--pair`).
   ```bash
-  npx -y on-munseo-local@0.3.0 setup --pair
+  npx -y on-munseo-local@0.3.4 setup --pair
   ```
-- **판 고정** — 위 줄은 판 번호를 적어 붙입니다(`on-munseo-local@0.3.0`). 자동으로 새 판을 받지 않고, 사람이 올릴 때만 바뀝니다(npm 에 새 판이 올라와도 이미 붙인 판은 그대로 · 인터넷이 끊겨도 한 번 받은 판은 뜸). 새 판으로 올리기: `npx -y on-munseo-local@latest setup --update`(등록된 줄의 판 번호만 새 판으로 · 바꾸기 전 백업 · 미리 보기 `--dry-run`) · 바뀐 점: [CHANGELOG](CHANGELOG.md)
+- **판 고정** — 위 줄은 판 번호를 적어 붙입니다(`on-munseo-local@0.3.4`). 자동으로 새 판을 받지 않고, 사람이 올릴 때만 바뀝니다(npm 에 새 판이 올라와도 이미 붙인 판은 그대로 · 인터넷이 끊겨도 한 번 받은 판은 뜸). 새 판으로 올리기: `npx -y on-munseo-local@latest setup --update`(등록된 줄의 판 번호를 새 판으로 · On 문서 스킬도 설치 · 바꾸기 전 백업 · 미리 보기 `--dry-run`) · 바뀐 점: [CHANGELOG](CHANGELOG.md)
 
 **② 짝 주소(법령) — 도구에 넣은 낱말·글만 서버로.** 법령 원문·글 속 인용 확인(On 근거)은 서버에만 있습니다. 서버로 가는 것은 넣은 법령 이름·조문 번호·인용을 확인할 글이고, 파일을 보내는 도구는 없습니다. 인용을 확인할 글에 개인정보가 있으면 ① 의 `on_mask_text` 로 가린 뒤 넣습니다.
 - 지금 쓰는 도구에만(① 의 `setup --pair` 는 ② 까지 함께 붙임):
@@ -71,8 +71,8 @@ On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](
 기본 설치는 ①과 ②를 지금 쓰는 도구에 붙이는 것입니다(여러 도구에 한 번에 붙일 때는 `setup --pair` 한 줄). Node.js 가 없거나 Claude 데스크톱·claude.ai 커넥터만 쓰면 ③ 하나로 됩니다. ③을 ①·②와 함께 붙이면 같은 도구가 두 번 보입니다.
 
 **설치 전에 확인할 거리** — 모두 공개된 곳에서 직접 확인할 수 있습니다.
-- **꾸러미**: npm `on-munseo-local` 0.3.0. `npm view on-munseo-local version maintainers homepage` → `0.3.0` · `on-munseo <onmunseo.key@gmail.com>` · `https://onmunseo.kr`. 올린 계정 `on-munseo` 는 이 깃허브 조직 [on-munseo](https://github.com/on-munseo)와 같은 만든 이입니다(문의 메일·홈 주소가 같음). npm 웹 쪽은 자동 읽기를 막을 때가 있어 npm 명령이나 [npm 기록](https://registry.npmjs.org/on-munseo-local/0.3.0)으로 봅니다.
-- **지문**: `on-munseo-local-0.3.0.tgz` SHA-256 `6bd0f6c6703c3257b420cb82d38e45bc61aa8b5ac35614776d07858cf5955f4a`([SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)·[릴리스 v0.3.0](https://github.com/on-munseo/on-local/releases/tag/v0.3.0)). `npm pack on-munseo-local@0.3.0` 뒤 `shasum -a 256 on-munseo-local-0.3.0.tgz` 로 맞대 봅니다. npm 기록의 `dist.integrity` 는 `sha512-7xtbXtWxpTl36abgsin4zTQITVEQohRFzEQDuVzTjoyu+dwhn6wwSU0yp+w8OBsfBQosgEa980wrpFTTh0dJSQ==`.
+- **꾸러미**: npm `on-munseo-local` 0.3.4. `npm view on-munseo-local version maintainers homepage` → `0.3.4` · `on-munseo <onmunseo.key@gmail.com>` · `https://onmunseo.kr`. 올린 계정 `on-munseo` 는 이 깃허브 조직 [on-munseo](https://github.com/on-munseo)와 같은 만든 이입니다(문의 메일·홈 주소가 같음). npm 웹 쪽은 자동 읽기를 막을 때가 있어 npm 명령이나 [npm 기록](https://registry.npmjs.org/on-munseo-local/0.3.4)으로 봅니다.
+- **지문**: 최신 판은 `npm pack on-munseo-local@0.3.4` 뒤 `shasum -a 256 on-munseo-local-0.3.4.tgz` 로 [SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)의 해당 판 값과 맞대 봅니다. npm 의 `dist.integrity` 는 `npm view on-munseo-local@0.3.4 dist.integrity` 로 확인합니다. **앞 판 0.3.0 기록**: `on-munseo-local-0.3.0.tgz` SHA-256 `6bd0f6c6703c3257b420cb82d38e45bc61aa8b5ac35614776d07858cf5955f4a`([SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)·[릴리스 v0.3.0](https://github.com/on-munseo/on-local/releases/tag/v0.3.0)). 이 0.3.0 의 npm 기록에 적힌 `dist.integrity` 는 `sha512-7xtbXtWxpTl36abgsin4zTQITVEQohRFzEQDuVzTjoyu+dwhn6wwSU0yp+w8OBsfBQosgEa980wrpFTTh0dJSQ==`.
 - **인터넷을 쓰지 않음**: 설치 전에는 꾸러미 안 `MANIFEST.json` 의 `netScan`(우리 코드의 네트워크 부르기 0 — 따로 적힌 한 곳은 엔진 wasm 을 주소로 불러올 때만 쓰는 글), 설치 뒤에는 `on_local_info` → `network_modules_loaded: []`, Node 25 이상이면 `network.blocked_by_node: true`(실행기가 네트워크를 막음). 띄울 때 npx 가 npm 저장소에 새 판을 묻는 것은 npx 의 동작입니다(없애려면 전역 설치 뒤 `on-munseo-local` 명령으로).
 - **이용 조건**: 내 PC 판 [LICENSE.md](LICENSE.md)(무료·업무에 써도 됨 · 역공학·고친 판 다시 배포·판매는 안 됨) · 이 저장소 [repro/](repro) 의 다시 재는 대본·기댓값은 MIT([repro/LICENSE](repro/LICENSE)) · 서버 판 [이용약관](https://onmunseo.kr/terms)·[개인정보 처리방침](https://onmunseo.kr/privacy).
 - **On폭 글꼴**은 이 설치와 상관없습니다(한글 문서를 화면에 그릴 때 쓰는 무료 글꼴, 선택).
@@ -98,8 +98,9 @@ On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](
 | | `on_list_templates` · `on_fill_template` | 예시 양식 66종(계획·보고·행사·공고·보도자료 등) 목록 · 양식 하나에 자료(글·`file_paths`)를 맞는 장에 넣기 |
 | | `on_table` | 「항목: 값」·탭(엑셀 복사)·「\|」 줄을 공문서 표로(원문 숫자 대조·합계 확인) |
 | On 한글파일 만들기 | `on_write` | 마크다운을 꾸밈 없는 한글(HWPX)로(공문서처럼 보이는 원고는 공문서 꼴로 — `plain: true` 면 끔) |
+| | `on_edit` | 기존 .hwp·.hwpx 의 문단·표 칸 글을 원래 서식 그대로 고쳐 새 파일로(0.3.3 부터) |
 | | `on_to_hwpx` | 문서를 HWPX 로 — 예전 한글(.hwp)은 서식 그대로, PDF·워드·엑셀·파워포인트는 읽은 글·표로 다시 짬 |
-| | `on_fields` · `on_fill` | 서식(한글)의 채울 곳 찾기(누름틀·이름 칸·표 안 빈칸·괄호 빈칸·고르는 칸·날짜 자리) · 값 넣기, 고친 글을 원래 서식에 되돌려 넣기(`replace`·`cells` — 바뀐 글자만 갈아 끼우고 글자 모양 그대로). 0.3.2 게시 전 묶음은 원래 .hwp 서식을 채우면 HWPX 와 .hwp 를 함께 줌(아래 설명) |
+| | `on_fields` · `on_fill` | 서식(한글)의 채울 곳 찾기(누름틀·이름 칸·표 안 빈칸·괄호 빈칸·고르는 칸·날짜 자리) · 값 넣기, 고친 글을 원래 서식에 되돌려 넣기(`replace`·`cells` — 바뀐 글자만 갈아 끼우고 글자 모양 그대로). 게시된 0.3.2 꾸러미는 원래 .hwp 서식을 채우면 HWPX 와 .hwp 를 함께 줌(아래 설명) |
 | | `on_render_pages` · `on_pages` | 한글 문서(.hwp·.hwpx)의 쪽을 한글과 같은 쪽 나눔·줄바꿈으로 그린 그림(PNG) — 「1-3,5」 꼴로 한 번에 6쪽·배율 0.5~1.5 · 지정한 쪽(4쪽까지). `on_write_gov` 의 `preview`(1~2)로 만든 문서의 앞 쪽 그림을 함께 받기도 합니다 |
 | PDF 만들기 | `on_pdf` | PDF 파일 만들기 |
 | 그래프·체계도 그림 | `on_chart` · `on_diagram` | 그래프·체계도를 그림으로 만들기 |
@@ -108,8 +109,8 @@ On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](
 
 - 문서는 `file_path` 에 내 컴퓨터의 전체 경로로 줍니다(예: `~/문서/계획서.hwp`, `D:\문서\계획서.hwpx` — `~` 는 내 홈 폴더). 한글·빈칸이 든 경로도 됩니다. 대비표는 `a_path`·`b_path`. base64 로 싣지 않으므로 큰 문서도 대화가 무거워지지 않습니다.
 - 만든 한글(공문서·양식·표·서식 채우기·HWPX 바꾸기·가린 한글)은 `output_path`(예: `~/문서/보고서.hwpx`)에 저장합니다. 주지 않으면 결과 폴더(`~/On문서_결과`)에 둡니다. 새 파일만 만들고, 같은 이름이 있으면 덮어쓰지 않고 「(2)」를 붙입니다.
-- **0.3.2 게시 전 묶음의 서식 채우기(`on_fill`, `replace`·`cells` 포함)** — 원래 .hwp 는 HWPX 와 .hwp 를 함께 줍니다(`as` 기본 `both`, `as: "hwpx"` 면 HWPX 만). 바뀐 문단만 갈아 끼우고 나머지 기록(문서 정보·그림)은 원본 바이트 그대로 둡니다. 본문이 바뀌면 미리보기 글은 새 글, 미리보기 그림은 빈 그림으로 바꿉니다. 낸 .hwp 를 다시 읽어 채운 글과 같을 때만 주고, 맞추지 못하면(배포용·암호·큰 파일 등) HWPX 만 주며 까닭을 알립니다. 법령 서식 80개 중 채울 칸 있는 48개를 채워 모두 .hwp 로 냈고 다시 읽은 글이 같았습니다. 원래 .hwpx 와 다른 도구(`on_write`·`on_to_hwpx` 등)의 결과는 그대로 HWPX 만입니다.
-- **0.3.2 게시 전 묶음의 영어 PDF 고침** — 왼쪽 단 아래 각주 차례, 수학 글자 겹침(`𝜇𝜇` → `𝜇`), 아래에서 위로 쓴 그래프 세로축 이름, 점으로 칠한 얇은 다각형 표 테두리입니다. 한국어 PDF 짝 1,727개의 출력은 그대로였습니다(다른 문서 0).
+- **게시된 0.3.2 꾸러미의 서식 채우기(`on_fill`, `replace`·`cells` 포함)** — 원래 .hwp 는 HWPX 와 .hwp 를 함께 줍니다(`as` 기본 `both`, `as: "hwpx"` 면 HWPX 만). 바뀐 문단만 갈아 끼우고 나머지 기록(문서 정보·그림)은 원본 바이트 그대로 둡니다. 본문이 바뀌면 미리보기 글은 새 글, 미리보기 그림은 빈 그림으로 바꿉니다. 낸 .hwp 를 다시 읽어 채운 글과 같을 때만 주고, 맞추지 못하면(배포용·암호·큰 파일 등) HWPX 만 주며 까닭을 알립니다. 법령 서식 80개 중 채울 칸 있는 48개를 채워 모두 .hwp 로 냈고 다시 읽은 글이 같았습니다. 원래 .hwpx 와 다른 도구(`on_write`·`on_to_hwpx` 등)의 결과는 그대로 HWPX 만입니다.
+- **게시된 0.3.2 꾸러미의 영어 PDF 고침** — 왼쪽 단 아래 각주 차례, 수학 글자 겹침(`𝜇𝜇` → `𝜇`), 아래에서 위로 쓴 그래프 세로축 이름, 점으로 칠한 얇은 다각형 표 테두리입니다. 한국어 PDF 짝 1,727개의 출력은 그대로였습니다(다른 문서 0).
 - **표 HTML 줄바꿈 선택** — `on_read` 의 `table_layout: "pretty"` 는 태그마다 줄 바꿔 씁니다(글·칸 같음). 서버 판에서 종합 0.975(0.9749)였습니다. 정답 표가 그 꼴로 적혀 있어 읽는 순서 값이 오르는 것이므로 기본이 아닙니다.
 - 쪽 그림은 네이티브 부품 없이 그립니다 — 원격 서버와 같은 그리기 코드에 Skia(CanvasKit, wasm)와 On폭 글꼴(꾸러미 안)을 씁니다. 그 컴퓨터에 한글 글꼴이 없어도 같은 그림이 나옵니다([원격과 같은 그림](#쪽-그림--원격과-같은-그림)).
 - 0.3.1 에는 PDF 만들기(`on_pdf`)·그래프 그림(`on_chart`)·체계도 그림(`on_diagram`)과 가벼운 그림 글 읽기가 들어 있습니다. 그림 글 읽기의 범위는 [한계·알아 둘 점](#한계알아-둘-점)에 있습니다.
@@ -133,13 +134,13 @@ On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](
 
 ## 믿을 근거 — 남이 다시 확인할 수 있는 것
 
-**누구나 다시 잴 수 있는 숫자.** 공개한 대본·공개 출처·해당 판 꾸러미만으로 돌아갑니다(비공개 코드 없음). 0.3.2 는 npm 게시 전 묶음 파일을 지정해 쟀으며, 기존 npm 0.3.1 기록과 기댓값도 함께 둡니다.
+**누구나 다시 잴 수 있는 숫자.** 공개한 대본·공개 출처·해당 판 꾸러미만으로 돌아갑니다(비공개 코드 없음). 0.3.2 측정에 쓴 묶음은 게시된 npm 꾸러미와 SHA-256 이 같습니다. 게시된 0.3.3·0.3.4 로 다시 잰 영어 PDF 200개·개인정보 473줄도 같은 결과이며, 앞 판 0.3.1 기록과 기댓값도 함께 둡니다.
 
 | 무엇 | 값 | 다시 재는 법 |
 |---|---|---|
-| 영어 PDF 200개 — 0.3.2 npm 게시 전 묶음, opendataloader-bench 공식 채점기(고치지 않음) | **0.9713**(0.9713178891529214 · 읽는 순서 0.9727 · 표 0.9807 · 제목 0.9593). 시험용 125개 0.9706 · 개발용 75개 0.9725. 오류 0 · 문서당 0.316초(맥북 M5 Pro, 2026-11-28, 표준 입출력 포함·서버 띄우기 뺌) | [repro/opendataloader-bench](repro/opendataloader-bench) — `--pkg file:<묶음>`, 기댓값 `expected_0.3.2/`. 같은 날 같은 기계의 서버 판 기본 0.97136 과 예측 200개 중 190개가 바이트까지 같음 |
-| 영어 PDF 200개 — 게시된 0.3.1 기록, [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench) 공식 채점기(고치지 않음) 종합 | 내 PC 판 0.3.1 — 그림 속 글을 가볍게 글자 인식해 **0.971**(0.9707 · 읽는 순서 0.972 · 표 0.980 · 제목 0.959). 2026-11-26 서버 판 기본 읽기 값과 네 자리까지 같음 | [repro/opendataloader-bench](repro/opendataloader-bench) — `on-munseo-local@0.3.4`. 결과 200개 지문이 두 번 모두 같음. 글자 인식이 없던 0.2.0~0.3.0 은 0.945 |
-| 서식 채우기 — 법제처 공개 법령 서식·별지 709개 | 값을 넣은 655개 가운데 **638개가 원래 서식 그대로**(글꼴·문단·표 모양과 그림은 바이트 그대로, 본문 짜임 같음, 빠진 글자 0 — 도구가 미리 알린 자리 표시 글을 값으로 갈아 끼운 24칸은 따로 셈). 남은 17개 가운데 14개는 「처리기간」 칸에 그 문단에 없던 글자 모양으로 값을 넣은 것, 1개는 날짜 칸과 쌍점 칸이 겹친 서식의 결함(고칠 것) | [repro/form-fill](repro/form-fill) — `on-munseo-local@0.3.4` · 서식 709개의 원 출처 주소·SHA-1 목록. 다섯 번 돌려 만든 파일 지문이 모두 같음. 0.2.0 은 654개 중 653개 |
+| 영어 PDF 200개 — 게시된 0.3.2 꾸러미(0.3.3·0.3.4 도 같은 값), opendataloader-bench 공식 채점기(고치지 않음) | **0.9713**(0.9713178891529214 · 읽는 순서 0.9727 · 표 0.9807 · 제목 0.9593). 시험용 125개 0.9706 · 개발용 75개 0.9725. 오류 0 · 문서당 0.316초(맥북 M5 Pro, 2026-11-28, 표준 입출력 포함·서버 띄우기 뺌) | [repro/opendataloader-bench](repro/opendataloader-bench) — `on-munseo-local@0.3.4`(0.3.2 와 같은 예측 지문), 기댓값 `expected_0.3.2/`. 같은 날 같은 기계의 서버 판 기본 0.97136 과 예측 200개 중 190개가 바이트까지 같음 |
+| 영어 PDF 200개 — 게시된 0.3.1 기록, [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench) 공식 채점기(고치지 않음) 종합 | 내 PC 판 0.3.1 — 그림 속 글을 가볍게 글자 인식해 **0.971**(0.9707 · 읽는 순서 0.972 · 표 0.980 · 제목 0.959). 2026-11-26 서버 판 기본 읽기 값과 네 자리까지 같음 | [repro/opendataloader-bench](repro/opendataloader-bench) — `--pkg on-munseo-local@0.3.1` 로 앞 판 기록 재현. 결과 200개 지문이 두 번 모두 같음. 글자 인식이 없던 0.2.0~0.3.0 은 0.945 |
+| 서식 채우기 — 법제처 공개 법령 서식·별지 709개 | 값을 넣은 655개 가운데 **638개가 원래 서식 그대로**(글꼴·문단·표 모양과 그림은 바이트 그대로, 본문 짜임 같음, 빠진 글자 0 — 도구가 미리 알린 자리 표시 글을 값으로 갈아 끼운 24칸은 따로 셈). 남은 17개 가운데 14개는 「처리기간」 칸에 그 문단에 없던 글자 모양으로 값을 넣은 것, 1개는 날짜 칸과 쌍점 칸이 겹친 서식의 결함(고칠 것) | [repro/form-fill](repro/form-fill) — `--pkg on-munseo-local@0.3.1` 로 이 기록 재현(0.3.3·0.3.4 재측정은 재현 폴더 참고) · 서식 709개의 원 출처 주소·SHA-1 목록. 다섯 번 돌려 만든 파일 지문이 모두 같음. 0.2.0 은 654개 중 653개 |
 | 개인정보 찾기 — 공개 시험 [korean-pii-benchmark-v3](https://huggingface.co/datasets/schift-io/korean-pii-benchmark-v3) 473줄(정답은 그 시험의 표시, 채점 정의는 우리가 적음) | 사람 이름 찾음률 **95.6%**(정밀도 100%) · 주소 **97.9%**(100%) · 가리면 안 되는 문장 59줄 중 가린 줄 0. 약한 곳: 전화번호 43.1%(65개 중 28개 — 지역번호로 시작하는 일반 전화를 이 판이 가리지 않음, 휴대전화는 가림). 이 시험은 규칙을 고칠 때 본 것이라 실제보다 높게 나올 수 있음 | [repro/korean-pii](repro/korean-pii) — `on-munseo-local@0.3.4`(서버 판과 같은 모델·같은 값 · 0.2.1·0.3.0 도 473줄 같음). 다섯 번 돌려 473줄 찾은 자리가 모두 같음 |
 
 - 내 PC 판은 0.3.1 부터 가벼운 글자 인식을 포함합니다. 2026-11-28 같은 맥북 M5 Pro 에서 잰 서버 판 기본 읽기(손님·AI 도구 연결·열쇠 기본)는 종합 0.9714 · 읽는 순서 0.973 · 표 0.981 · 제목 0.959 · 문서당 0.119초였습니다. 서버 판 정밀 읽기(`precise: true`, 열쇠로 고름)는 0.9705 · 표 0.983 · 문서당 0.275초이며 이 꾸러미의 재현 대상은 아닙니다. 서버 판에서 글자 인식을 끄면(`ocr: false`) 0.9454 · 문서당 0.019초입니다. 글자 인식이 없던 내 PC 옛 판(0.3.0 까지)의 값은 위 0.3.1 기록에서 따로 적었습니다.
@@ -147,7 +148,7 @@ On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](
 
 **서버 판과 같은 결과.** 같은 커밋의 코드로 만들고, 같은 입력을 두 쪽에 보내 결과를 바이트까지 견줍니다(아래 [원격 On 문서와 같은 결과](#원격-on-문서와-같은-결과)).
 
-**꾸러미 확인.** 판을 고정해 붙입니다(`on-munseo-local@0.3.0`). npm 에 새 판이 올라와도 이미 붙인 판은 바뀌지 않고, 사람이 [올릴 때](#새-판으로-올리기)만 바뀝니다. 판마다 지문(SHA-256)은 [릴리스](https://github.com/on-munseo/on-local/releases)·[본 저장소 SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)에, 바뀐 점은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+**꾸러미 확인.** 판을 고정해 붙입니다(`on-munseo-local@0.3.4`). npm 에 새 판이 올라와도 이미 붙인 판은 바뀌지 않고, 사람이 [올릴 때](#새-판으로-올리기)만 바뀝니다. 판마다 지문(SHA-256)은 [릴리스](https://github.com/on-munseo/on-local/releases)·[본 저장소 SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)에, 바뀐 점은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 **보안.** 우리 코드의 네트워크 부르기 0(`MANIFEST.json` 의 `netScan`) · Node 25 이상에서 네트워크·다른 프로그램 실행·네이티브 부품을 막고 띄움(`on_local_info`). 서비스 전체의 자체 보안 점검 요약(2026-11-21 전수 점검 — 높음 16건 모두 고침)은 [본 저장소 README](https://github.com/on-munseo/on-munseo.github.io#믿을-근거--남이-다시-확인할-수-있는-것)에 있습니다. 보안 문제는 공개 이슈 대신 [SECURITY.md](SECURITY.md)의 길로 알려 주세요 — 근무일 3일 안에 받았다고 답하고, 7일 안에 판단과 고칠 일정을 알립니다.
 
@@ -158,12 +159,12 @@ On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](
 **한 번에(setup)** — 이 PC 에 깔린 AI 도구를 찾아 설정 파일에 더합니다:
 
 ```bash
-npx -y on-munseo-local@0.3.0 setup            # 첫 줄(내 PC 판)만 — 터미널에서 돌리면 둘째 줄을 붙일지 묻습니다
-npx -y on-munseo-local@0.3.0 setup --pair     # 둘째 줄(법령 on-geungeo)까지
-npx -y on-munseo-local@0.3.0 setup --dry-run  # 바꿀 것만 보기
-npx -y on-munseo-local@0.3.0 setup --undo     # 이 명령이 더한 줄만 빼기
-npx -y on-munseo-local@0.3.0 setup --read /Volumes/USB  # 홈 밖 폴더(다른 드라이브·USB)도 읽게 — 여러 번 줄 수 있음(윈도우 --read D:\문서)
-npx -y on-munseo-local@latest setup --update  # 새 판으로 올리기 — 등록된 줄의 판 번호만 바꿈(아래)
+npx -y on-munseo-local@0.3.4 setup            # 첫 줄(내 PC 판)만 — 터미널에서 돌리면 둘째 줄을 붙일지 묻습니다
+npx -y on-munseo-local@0.3.4 setup --pair     # 둘째 줄(법령 on-geungeo)까지
+npx -y on-munseo-local@0.3.4 setup --dry-run  # 바꿀 것만 보기
+npx -y on-munseo-local@0.3.4 setup --undo     # 이 명령이 더한 줄·스킬 되돌리기
+npx -y on-munseo-local@0.3.4 setup --read /Volumes/USB  # 홈 밖 폴더(다른 드라이브·USB)도 읽게 — 여러 번 줄 수 있음(윈도우 --read D:\문서)
+npx -y on-munseo-local@latest setup --update  # 새 판으로 올리기 — 등록된 줄의 판 번호 변경·스킬 설치(아래)
 ```
 
 - 찾는 도구: Claude Code(`~/.claude.json` — `claude` 명령이 있으면 그 명령으로)·Claude 데스크톱·Codex(`~/.codex/config.toml`)·Cursor(`~/.cursor/mcp.json`)·VS Code(사용자 `mcp.json`).
@@ -171,11 +172,12 @@ npx -y on-munseo-local@latest setup --update  # 새 판으로 올리기 — 등�
 - 더한 줄은 `~/.on-munseo-local/setup.json` 에 적어 두고, `--undo` 는 그 기록과 값이 그대로인 줄만 뺍니다(사람이 더했거나 고친 줄은 그대로). 전역 설치(폐쇄망 묶음 포함)로 돌리면 설정에 `npx` 대신 깔린 명령 `on-munseo-local` 을 적어 인터넷 없이 뜹니다.
 - 주석이 든 설정·깨진 설정·낯선 꼴(예: Codex 의 `mcp_servers = { … }` 한 줄 표)·읽기 전용 설정은 건드리지 않고 손으로 더할 한 줄을 알려 줍니다. 심볼릭 링크 설정은 링크를 그대로 두고 가리키는 파일을 고칩니다.
 - 읽는 곳은 기본으로 내 홈 폴더입니다. `--read <폴더>` 를 주면 등록 줄에 `env` 로 `ONDOC_LOCAL_READ=~:<폴더>`(윈도우는 `;`)를 함께 적습니다(처음 등록할 때만 — 이미 붙인 줄은 `--undo` 뒤 다시 등록하거나 그 줄의 `env` 를 손으로). `--read '*'` 는 모든 곳(0.2.x 의 기본)입니다.
-- setup 도 네트워크를 쓰지 않습니다. 설정 파일만 읽고 쓰고, 법령 묶음은 주소를 글로만 적습니다. Claude 데스크톱의 법령 묶음은 설정 → 커넥터에서 주소로 붙입니다.
+- Claude Code 에 On 문서 스킬도 설치합니다(`--no-skill` 로 끔). `setup --update` 때도 설치하며, 사람이 만든 같은 이름 파일은 그대로 둡니다. 설치한 스킬은 `--undo` 로 지웁니다. 스킬 2판은 보고서·계획서 한글 파일 만들기, 두 판 비교, HWP→HWPX 바꾸기를 안내합니다.
+- setup 도 네트워크를 쓰지 않습니다. 설정 파일과 스킬 파일을 읽고 쓰고, 법령 묶음은 주소를 글로만 적습니다. Claude 데스크톱의 법령 묶음은 설정 → 커넥터에서 주소로 붙입니다.
 
 ### 새 판으로 올리기
 
-등록 줄에 판 번호를 적어 붙이므로(판 고정 — `on-munseo-local@0.3.0`) 새 판이 나와도 저절로 바뀌지 않습니다. npm 에 문제 있는 판이 올라와도 이미 붙인 판은 그대로입니다. [바뀐 점](CHANGELOG.md)을 보고 올릴 때만:
+등록 줄에 판 번호를 적어 붙이므로(판 고정 — `on-munseo-local@0.3.4`) 새 판이 나와도 저절로 바뀌지 않습니다. npm 에 문제 있는 판이 올라와도 이미 붙인 판은 그대로입니다. [바뀐 점](CHANGELOG.md)을 보고 올릴 때만:
 
 ```bash
 npx -y on-munseo-local@latest setup --update            # 등록된 on-local 줄의 판 번호만 새 판으로(바꾸기 전 백업)
@@ -183,7 +185,7 @@ npx -y on-munseo-local@latest setup --update --dry-run  # 바꿀 것만 보기
 npx -y on-munseo-local@latest setup --update --to <옛 판>  # 옛 판으로 돌리기(새 판의 setup 이 옛 판 번호를 적음)
 ```
 
-- 바꾸는 것은 등록 줄의 판 칸 하나뿐입니다. 다른 칸(환경 변수 등)과 다른 서버는 그대로이고, 등록되지 않은 도구에는 더하지 않습니다. setup 이 더한 줄이면 되돌리기 기록도 새 값으로 바꿔 `--undo` 가 계속 뺍니다.
+- 등록 줄에서는 판 칸을 바꾸고, Claude Code 에 On 문서 스킬도 설치합니다(`--no-skill` 로 끔, 사람이 만든 같은 이름 파일은 그대로). 다른 칸(환경 변수 등)과 다른 서버는 그대로이고, 등록되지 않은 도구에는 더하지 않습니다. setup 이 더한 줄이면 되돌리기 기록도 새 값으로 바꿔 `--undo` 가 계속 뺍니다.
 - 전역 설치(`on-munseo-local` 명령)로 붙였으면 설정은 그대로 두고 `npm install -g on-munseo-local@<새 판>` 으로 올립니다.
 
 도구마다 손으로 붙이려면:
@@ -191,7 +193,7 @@ npx -y on-munseo-local@latest setup --update --to <옛 판>  # 옛 판으로 돌
 **Claude Code** — 터미널에 붙여 넣습니다(`-s user` 는 모든 폴더에서 쓰기, 끝의 판 번호는 판 고정 — 자동으로 새 판을 받지 않음, 올리기는 [새 판으로 올리기](#새-판으로-올리기)):
 
 ```bash
-claude mcp add -s user on-local -- npx -y on-munseo-local@0.3.0
+claude mcp add -s user on-local -- npx -y on-munseo-local@0.3.4
 claude mcp add --transport http -s user on-geungeo https://onmunseo.kr/mcp/law
 ```
 
@@ -209,13 +211,13 @@ claude mcp add -s user on-local -- on-munseo-local
 ```toml
 [mcp_servers.on-local]
 command = "npx"
-args = ["-y", "on-munseo-local@0.3.0"]
+args = ["-y", "on-munseo-local@0.3.4"]
 
 [mcp_servers.on-geungeo]
 url = "https://onmunseo.kr/mcp/law"
 ```
 
-명령 줄 한 줄로는 `codex mcp add on-local -- npx -y on-munseo-local@0.3.0` 입니다. 원격 묶음을 `codex mcp add … --url` 로 붙이면 그때 곧바로 On 문서 로그인 창(브라우저)이 뜹니다 — 열쇠가 없으면 위 설정 파일 꼴을 씁니다. 읽기만 하는 도구에는 읽기 전용 표시(`readOnlyHint`)가 있어 Codex 가 승인을 묻지 않고 부릅니다. 파일을 새로 쓰는 `on_mask_hwpx` 에는 그 표시가 없습니다.
+명령 줄 한 줄로는 `codex mcp add on-local -- npx -y on-munseo-local@0.3.4` 입니다. 원격 묶음을 `codex mcp add … --url` 로 붙이면 그때 곧바로 On 문서 로그인 창(브라우저)이 뜹니다 — 열쇠가 없으면 위 설정 파일 꼴을 씁니다. 읽기만 하는 도구에는 읽기 전용 표시(`readOnlyHint`)가 있어 Codex 가 승인을 묻지 않고 부릅니다. 파일을 새로 쓰는 `on_mask_hwpx` 에는 그 표시가 없습니다.
 
 **Claude 데스크톱** — 맥 `~/Library/Application Support/Claude/claude_desktop_config.json` · 윈도우 `%APPDATA%\Claude\claude_desktop_config.json`:
 
@@ -224,13 +226,13 @@ url = "https://onmunseo.kr/mcp/law"
   "mcpServers": {
     "on-local": {
       "command": "npx",
-      "args": ["-y", "on-munseo-local@0.3.0"]
+      "args": ["-y", "on-munseo-local@0.3.4"]
     }
   }
 }
 ```
 
-저장한 뒤 Claude 데스크톱을 다시 켭니다. 법령 묶음(`https://onmunseo.kr/mcp/law`)은 설정 → 커넥터 → 「사용자 지정 커넥터 추가」에 주소를 넣어 붙입니다. 윈도우에서 `npx` 를 찾지 못하면 `"command": "cmd"`, `"args": ["/c", "npx", "-y", "on-munseo-local@0.3.0"]` 로 줍니다. 읽는 곳을 넓히거나 결과 폴더를 바꾸려면 `on-local` 에 `"env": { "ONDOC_LOCAL_READ": "~;D:\\문서", "ONDOC_LOCAL_OUT": "D:\\On문서_결과" }` 를 더합니다(윈도우 꼴 — `~` 는 내 홈 폴더이고, 빼면 적은 폴더만 읽음 · [설정](#설정)).
+저장한 뒤 Claude 데스크톱을 다시 켭니다. 법령 묶음(`https://onmunseo.kr/mcp/law`)은 설정 → 커넥터 → 「사용자 지정 커넥터 추가」에 주소를 넣어 붙입니다. 윈도우에서 `npx` 를 찾지 못하면 `"command": "cmd"`, `"args": ["/c", "npx", "-y", "on-munseo-local@0.3.4"]` 로 줍니다. 읽는 곳을 넓히거나 결과 폴더를 바꾸려면 `on-local` 에 `"env": { "ONDOC_LOCAL_READ": "~;D:\\문서", "ONDOC_LOCAL_OUT": "D:\\On문서_결과" }` 를 더합니다(윈도우 꼴 — `~` 는 내 홈 폴더이고, 빼면 적은 폴더만 읽음 · [설정](#설정)).
 
 **Cursor** — `~/.cursor/mcp.json`(모든 프로젝트) 또는 프로젝트의 `.cursor/mcp.json`:
 
@@ -239,7 +241,7 @@ url = "https://onmunseo.kr/mcp/law"
   "mcpServers": {
     "on-local": {
       "command": "npx",
-      "args": ["-y", "on-munseo-local@0.3.0"]
+      "args": ["-y", "on-munseo-local@0.3.4"]
     },
     "on-geungeo": {
       "url": "https://onmunseo.kr/mcp/law"
@@ -256,7 +258,7 @@ url = "https://onmunseo.kr/mcp/law"
     "on-local": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "on-munseo-local@0.3.0"]
+      "args": ["-y", "on-munseo-local@0.3.4"]
     },
     "on-geungeo": {
       "type": "http",
@@ -284,7 +286,7 @@ AI 가 어느 도구를 부를지는 AI 가 정합니다. 위는 흔히 불리�
 
 ## 원격 On 문서와 같은 결과
 
-**0.3.2 게시 전 후보(2026-11-28)** 를 네트워크 막고 서버 판과 견줬습니다. 공개 문서 153개 2,091번이 모두 같았고, 가린 한글 29개는 바이트까지 같았습니다.
+**게시된 0.3.2 꾸러미(2026-11-28)** 를 네트워크 막고 서버 판과 견줬습니다. 공개 문서 153개 2,091번이 모두 같았고, 가린 한글 29개는 바이트까지 같았습니다.
 
 아래는 앞서 잰 기록입니다. 같은 커밋의 원격 서버 꾸러미(운영과 같은 설정)와 이 꾸러미에 같은 문서를 보내 도구 결과를 견줬습니다. 숫자는 2026-11-26 에 만든 시험 판들(같은 날 여러 판 — 판마다 같은 커밋의 서버 꾸러미와 짝지어)로 잰 것입니다.
 
@@ -369,18 +371,18 @@ AI 가 어느 도구를 부를지는 AI 가 정합니다. 위는 흔히 불리�
 
 ## 측정과 비교(참고)
 
-- 영어 PDF 벤치(opendataloader-bench)의 공식 순위표: 순위표에 오른 값 가운데 가장 높은 것은 0.907 입니다. 순위표 값은 순위표가 밝힌 값이고, 0.3.2 게시 전 묶음의 0.9713 과 서버 판 기본 읽기의 0.9714 는 같은 공식 채점기로 우리가 직접 잰 값입니다(2026-11-28, 맥북 M5 Pro). On 문서는 이 순위표에 올라가 있지 않습니다 — 순위표 저장소에 외부 엔진 결과를 더하는 요청 7건(2026-06~11)이 아직 병합되지 않았고, 순위표는 2026-04-30 뒤로 바뀌지 않았습니다. 그래서 등재 대신 재현 대본([믿을 근거](#믿을-근거--남이-다시-확인할-수-있는-것))을 둡니다.
+- 영어 PDF 벤치(opendataloader-bench)의 공식 순위표: 순위표에 오른 값 가운데 가장 높은 것은 0.907 입니다. 순위표 값은 순위표가 밝힌 값이고, 게시된 0.3.2 꾸러미의 0.9713 과 서버 판 기본 읽기의 0.9714 는 같은 공식 채점기로 우리가 직접 잰 값입니다(2026-11-28, 맥북 M5 Pro). On 문서는 이 순위표에 올라가 있지 않습니다 — 순위표 저장소에 외부 엔진 결과를 더하는 요청 7건(2026-06~11)이 아직 병합되지 않았고, 순위표는 2026-04-30 뒤로 바뀌지 않았습니다. 그래서 등재 대신 재현 대본([믿을 근거](#믿을-근거--남이-다시-확인할-수-있는-것))을 둡니다.
 
 ## English summary
 
 **On Munseo — Local** (`on-munseo-local`) is an MCP server that runs entirely on your computer. It reads Hangul (HWP/HWPX/HML), PDF, Word, Excel and PowerPoint files, writes Korean government-style HWPX documents (reports, plans, result reports, press releases), fills 66 example templates and HWP forms, converts documents to HWPX, renders HWP/HWPX pages to PNG with the same pagination as Hangul (`on_render_pages`, `on_pages`, `preview` of `on_write_gov` — to check a drafted document visually), checks official-document style and masks personal information — rule-based, without any language model.
 
 - **Your documents stay on your machine.** It talks to your AI app over stdio only and uses no network: no update checks, no telemetry. Our code imports no network modules (checked at build time, see `netScan` in `MANIFEST.json`). On Node 25+, it relaunches itself under the Node permission model with network, child processes and native add-ons denied, file reads limited to your home folder by default (widen with `ONDOC_LOCAL_READ` or `setup --read <folder>`, `*` for everywhere) and saves new output files there and in the output folder. Ask your AI to call `on_local_info` to verify (`blocked_by_node: true`, `network_modules_loaded: []`).
-- **0.3.2 pre-publication bundle (2026-11-28):** npm still has 0.3.1 as its latest release. This bundle uses On Hangul Engine 2.2.4 (2.2.3 plus five pagination fixes), wasm build `3deec6931051`. With networking blocked, all 2,091 calls over 153 public documents matched the server; 29 masked Hangul files matched byte for byte.
+- **Published releases (2026-11-28):** 0.3.2, 0.3.3 and 0.3.4 are published on npm; the latest is 0.3.4. The engine remains On Hangul Engine 2.2.4 (2.2.3 plus five pagination fixes), wasm build `3deec6931051`. With networking blocked, the 0.3.2 package matched the server in all 2,091 calls over 153 public documents; 29 masked Hangul files matched byte for byte.
 - **Same results as the remote server — earlier measurements.** Built from the same commit as the remote On Munseo MCP (`https://onmunseo.kr/mcp`). On 2026-11-26, 153 public documents gave identical results in all 2,091 tool calls; the document-writing tools (government-style reports, 66 templates, tables, forms, HWPX conversion, rewriting) matched in all 628 calls; a larger run over 2,026 public documents matched in all 27,644 calls; 6 calls against the live server matched byte for byte; macOS and Windows 11 builds matched in all 1,013 calls (masked HWPX files: same contents, zip bytes may differ by platform).
 - **Install:** register it with your AI tool — `npm install -g` alone does not connect it. Claude Code: `claude mcp add -s user on-local -- npx -y on-munseo-local@0.3.4`. Codex: `codex mcp add on-local -- npx -y on-munseo-local@0.3.4`. Claude Desktop / Cursor: `"command": "npx", "args": ["-y", "on-munseo-local@0.3.4"]`. Or run `npx -y on-munseo-local@0.3.4 setup` to find the AI tools installed on this computer and add it to each (backs up each config first, skips existing entries, `--dry-run`, `--undo`; no network). For Korean statute texts and citation checks, also add the remote law bundle `https://onmunseo.kr/mcp/law` (`setup --pair`) — only your questions, not your documents, are sent to it.
-- **Pinned version:** registration lines pin the version (`on-munseo-local@0.3.4`); nothing updates by itself. To update: `npx -y on-munseo-local@latest setup --update` (changes only the version in registered entries, backs up first, `--dry-run`). Changes: [CHANGELOG](CHANGELOG.md).
-- **0.3.2 bundle benchmark:** 200 English PDFs in opendataloader-bench, official scorer unchanged, MacBook M5 Pro, 2026-11-28: overall **0.9713** (0.9713178891529214), reading order 0.9727, tables 0.9807, headings 0.9593; test 125: 0.9706, development 75: 0.9725; zero errors, 0.316 seconds per document including stdio and excluding server startup. Use `--pkg file:<bundle>`; results and bundle fingerprints are in [the reproduction folder](repro/opendataloader-bench), with separate `expected_0.3.2/` files. The published npm defaults and `expected/` remain at 0.3.1. On the same day and machine, the server default scored 0.97136; 190 of 200 predictions matched byte for byte.
+- **Pinned version:** registration lines pin the version (`on-munseo-local@0.3.4`); nothing updates by itself. To update: `npx -y on-munseo-local@latest setup --update` (updates the version in registered entries and installs the On Munseo skill for Claude Code; preserves user-created files with the same name, `--no-skill` to skip the skill, `--undo` to remove the installed skill; backs up first, `--dry-run`). Changes: [CHANGELOG](CHANGELOG.md).
+- **Published 0.3.2 benchmark (same results in 0.3.3 and 0.3.4):** 200 English PDFs in opendataloader-bench, official scorer unchanged, MacBook M5 Pro, 2026-11-28: overall **0.9713** (0.9713178891529214), reading order 0.9727, tables 0.9807, headings 0.9593; test 125: 0.9706, development 75: 0.9725; zero errors, 0.316 seconds per document including stdio and excluding server startup. Use `--pkg on-munseo-local@0.3.4`; results and package fingerprints are in [the reproduction folder](repro/opendataloader-bench), with the `expected_0.3.2/` reference. The script defaults to published 0.3.4, while `expected/` holds the 0.3.2 measurements; all 200 prediction fingerprints match. The 473-line personal-information benchmark also matches across 0.3.2, 0.3.3 and 0.3.4. On the same day and machine, the server default scored 0.97136; 190 of 200 predictions matched byte for byte.
 - **Server measurements on the same day and machine:** default light OCR (guest, AI connections and API-key default) scored 0.9714 overall, 0.973 reading order, 0.981 tables and 0.959 headings, at 0.119 seconds per document. Key-selected precise reading (`precise: true`) scored 0.9705 overall and 0.983 tables, at 0.275 seconds per document; it is not available in this local reproduction. With OCR off (`ocr: false`), the server scored 0.9454 at 0.019 seconds per document.
 - **0.3.2 PDF fixes:** footnote order below the left column, overlapping math characters (`𝜇𝜇` → `𝜇`), bottom-to-top chart axis labels, and thin polygon table borders made of dots. Outputs for 1,727 Korean PDF pairs were unchanged (zero differing documents). `on_read` also offers `table_layout: "pretty"` to put each HTML table tag on a new line, preserving text and cells. The server scored 0.9749 with this option because the reference tables use that formatting and the reading-order score rises; it is not the default.
 - **0.3.2 form output:** `on_fill`, including `replace` and `cells`, returns both HWPX and .hwp for an original .hwp form (`as` defaults to `both`; `as: "hwpx"` returns only HWPX). It replaces changed paragraphs and preserves all other records, including document information and images, byte for byte. When the body changes, preview text is updated and the preview image is blank. An .hwp is returned only if reading it back matches the filled text; otherwise only HWPX is returned with a reason (for example, distribution-only, encrypted or large files). All 48 fillable forms among 80 public statute forms produced .hwp files with matching text on rereading. Original .hwpx forms and other tools such as `on_write` and `on_to_hwpx` still return only HWPX.

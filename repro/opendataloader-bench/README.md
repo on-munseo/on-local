@@ -4,7 +4,7 @@
 
 ## 우리가 돌린 값(2026-11-28, 게시된 `on-munseo-local@0.3.4`)
 
-같은 공식 채점기(고치지 않음)와 맥북 M5 Pro 에서, `--pkg file:<묶음>` 으로 `on-munseo-local-0.3.2.tgz` 를 지정해 쟀습니다. npm 에 게시된 0.3.2 꾸러미는 측정에 쓴 묶음과 SHA-256 이 같습니다. `expected/` 와 대본의 `--pkg` 기본값은 **0.3.2**입니다.
+같은 공식 채점기(고치지 않음)와 맥북 M5 Pro 에서, `--pkg file:<묶음>` 으로 `on-munseo-local-0.3.2.tgz` 를 지정해 쟀습니다. npm 에 게시된 0.3.2 꾸러미는 측정에 쓴 묶음과 SHA-256 이 같습니다. `expected/` 는 **0.3.2 로 잰 값**이며, 대본의 `--pkg` 기본값은 게시된 **0.3.4**입니다.
 
 게시된 0.3.3·0.3.4(2026-11-28)로 다시 읽은 예측 마크다운 200개는 `expected/`(0.3.2) 지문과 200개 모두 같았습니다(오류 0, 맥북 M5 Pro 문서당 0.32초). 그래서 아래 점수는 0.3.3·0.3.4 에도 그대로입니다. 대본 기본값은 0.3.4 입니다.
 
@@ -23,7 +23,7 @@
 
 앞 판 0.3.1 의 기댓값은 [`expected_0.3.1/`](expected_0.3.1)에 보관했습니다.
 
-`node <이 폴더>/run.mjs .` 로 게시된 0.3.2 를 받아 읽고 아래와 같이 공식 채점기를 돌립니다. 묶음 파일을 받아 두었다면 `--pkg file:<묶음의 전체 경로>` 로 지정할 수도 있습니다. 결과는 `expected/evaluation_summary.json` 과 견주고, 지문은 `cd prediction/on-munseo-local && shasum -a 256 -c <이 폴더>/expected/SHA256SUMS.predictions` 로 확인합니다.
+`node <이 폴더>/run.mjs .` 로 게시된 0.3.4 를 받아 읽고 아래와 같이 공식 채점기를 돌립니다. 0.3.2 기록을 다시 내려면 `--pkg on-munseo-local@0.3.2` 를 주고, 묶음 파일을 받아 두었다면 `--pkg file:<묶음의 전체 경로>` 로 지정할 수도 있습니다. 결과는 `expected/evaluation_summary.json` 과 견주고, 지문은 `cd prediction/on-munseo-local && shasum -a 256 -c <이 폴더>/expected/SHA256SUMS.predictions` 로 확인합니다.
 
 ## 앞 판 — 0.3.1 로 잰 값(2026-11-28)
 
