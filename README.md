@@ -8,6 +8,8 @@
 
 `npx -y on-munseo-local@0.3.0`
 
+On 문서 묶음의 한 갈래입니다 · 별과 새 소식은 [본 저장소](https://github.com/on-munseo/on-munseo.github.io)에 모읍니다
+
 </div>
 
 **0.3.2 는 npm 게시 전 묶음입니다(2026-11-28).** npm 최신은 0.3.1 입니다. 아래 0.3.2 기능·측정값은 이 묶음 기준이며, 엔진은 **On 한글엔진 2.2.4 · 표식 판 wasm 3deec6931051** 입니다(2.2.3 에 쪽 나눔 고침 다섯). [바뀐 점](CHANGELOG.md) · [묶음 재현값·지문](repro/opendataloader-bench#032-npm-게시-전-묶음으로-돌린-값2026-11-28)
