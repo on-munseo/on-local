@@ -10,7 +10,7 @@ On 문서 내 PC 판에 든 오픈소스 부품입니다. 엔진·코드는 on-m
 | 이음오피스 고침 (github.com/pblsketch, Copyright 2026 Mainfunc, Inc.) | 한글 엔진에 옮겨 쓴 고침 2개 — 우리 엔진에 맞게 고쳐 씀 | Apache-2.0 — licenses/IeumOffice-Apache-2.0.txt |
 | pdf.js (Mozilla) | PDF 글 위치 읽기(node_modules/pdfjs-dist — 쓰는 파일만 담음) | Apache-2.0 — node_modules/pdfjs-dist/LICENSE |
 | MCP TypeScript SDK (Anthropic) · Zod · JSZip | AI 도구 연결 · 입력 확인 · 한글(HWPX) 묶음 | MIT(JSZip 은 MIT·GPL-3.0 가운데 MIT) — 설치되는 각 부품 폴더의 LICENSE |
-| CanvasKit (Skia, Google — canvaskit-wasm 0.42.0) | 쪽 그림을 그리는 그림 부품(local/canvaskit — wasm, 네이티브 부품 아님. 시범판 편집 화면이 쓰는 것과 같은 파일) | BSD-3-Clause, Copyright (c) 2011 Google Inc. — licenses/canvaskit-BSD-3-Clause.txt. wasm 안의 제3자 부품은 아래 표 |
+| CanvasKit (Skia, Google — canvaskit-wasm 0.42.0) | 쪽 그림을 그리는 그림 부품(local/canvaskit — wasm, 네이티브 부품 아님. 웹 편집 화면이 쓰는 것과 같은 파일) | BSD-3-Clause, Copyright (c) 2011 Google Inc. — licenses/canvaskit-BSD-3-Clause.txt. wasm 안의 제3자 부품은 아래 표 |
 | On폭 글꼴(OnPok — Noto Sans KR·Noto Serif KR 바탕, 백묵 바탕 6종 포함) | 쪽 그림의 글꼴(local/fonts — 본 파일 24개 + 한자·드문 한글 대표) | SIL OFL 1.1 — licenses/OnFonts-OFL.txt · 백묵 글꼴 고지 licenses/OnFonts-Baekmuk-COPYRIGHT.txt |
 
 ### CanvasKit wasm 안의 제3자 부품
