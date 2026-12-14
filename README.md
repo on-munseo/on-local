@@ -1,8 +1,8 @@
 <div align="center">
 
-# On 문서 내 PC 판
+# On 문서 내 PC 판 — 한글(HWP·HWPX) MCP 서버, 기관 내부 문서용
 
-문서를 이 컴퓨터 밖으로 보내지 않고 글 꺼내기·한글 문서 만들기·결재 전 점검·개인정보 가리기를 하는 MCP 서버
+문서를 이 컴퓨터 밖으로 보내지 않고 글 꺼내기·한글 문서 만들기·결재 전 점검·개인정보 가리기를 하는 MCP 서버 · Offline Korean HWP/HWPX MCP server for internal documents
 
 **한국어** · [English summary](#english-summary) · [npm](https://www.npmjs.com/package/on-munseo-local)
 
